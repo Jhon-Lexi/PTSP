@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Halo Store - Tienda oficial de merchandise del universo Halo. Armaduras, armas, figuras y más.">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>Halo Store | Inicio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%2399d21b'/%3E%3Ctext x='50' y='65' font-size='50' text-anchor='middle' fill='black' font-weight='bold'%3ES%3C/text%3E%3C/svg%3E">
+  <!-- Supabase SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
+  <!-- Google reCAPTCHA -->
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+  <!-- Core Scripts -->
+  <script src="js/supabase-client.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/chatbot.js" defer></script>
+  <script src="js/accessibility.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link" tabindex="1">Saltar al contenido principal</a>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="main-header" role="banner">
+    <nav class="nav-container" role="navigation" aria-label="Navegación principal">
+      <a href="index.html" class="logo" aria-label="Halo Store - Inicio">
+        <span class="logo-icon" aria-hidden="true"></span>
+        <span>HALO STORE</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú de navegación" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links" role="menubar">
+        <li role="none"><a href="index.html" role="menuitem" class="active" aria-current="page">Inicio</a></li>
+        <li role="none"><a href="tienda.html" role="menuitem">Tienda</a></li>
+        <li role="none"><a href="nosotros.html" role="menuitem">Nosotros</a></li>
+        <li role="none"><a href="contacto.html" role="menuitem">Contacto</a></li>
+        <li role="none"><a href="ubicacion.html" role="menuitem">Ubicación</a></li>
+        <li role="none">
+          <a href="carrito.html" role="menuitem" class="cart-icon" aria-label="Carrito de compras">
+            🛒 <span class="cart-count" id="cart-count" aria-live="polite"></span>
+          </a>
+        </li>
+        <li role="none">
+          <button id="darkmode-toggle" class="darkmode-btn" aria-label="Activar modo claro" title="Modo oscuro/claro">🌙</button>
+        </li>
+        <li role="none"><a href="contacto.html" role="menuitem" class="btn btn-sm btn-covenant">Contrátanos</a></li>
+        <li role="none">
+          <a href="auth/login.html" role="menuitem" id="auth-link" aria-label="Iniciar sesión">Ingresar</a>
+        </li>
+        <li role="none">
+          <a href="auth/register.html" role="menuitem" class="btn btn-sm btn-primary">Registro</a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- ===== HERO ===== -->
+    <section class="hero" aria-label="Sección principal">
+      <video class="hero-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1200" aria-label="Video promocional de Halo">
+        <source src="https://cdn.coverr.co/videos/coverr-space-nebula-6871/1080p.mp4" type="video/mp4">
+        <track kind="subtitles" src="" srclang="es" label="Español">
+      </video>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="hero-badge">Bienvenido Spartan</div>
+        <h1 class="hero-title glow-text">Forja tu <span class="covenant-text">Leyenda</span></h1>
+        <p class="hero-subtitle">Explora nuestro arsenal de merchandise oficial del universo Halo. Armaduras, armas, figuras coleccionables y más. ¡Prepárate para la batalla!</p>
+        <div class="hero-actions">
+          <a href="tienda.html" class="btn btn-primary btn-lg">Explorar Tienda</a>
+          <a href="nosotros.html" class="btn btn-secondary btn-lg">Conocer Más</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FEATURED PRODUCTS ===== -->
+    <section class="section" aria-labelledby="featured-heading">
+      <div class="section-header">
+        <h2 id="featured-heading">Productos Destacados</h2>
+        <p>Equípate con lo mejor del arsenal UNSC y Covenant</p>
+      </div>
+      <div class="products-grid" id="featured-products" role="list" aria-label="Productos destacados">
+        <div class="spinner" aria-label="Cargando productos..."></div>
+      </div>
+      <div style="text-align:center;margin-top:40px">
+        <a href="tienda.html" class="btn btn-outline">Ver Todos los Productos</a>
+      </div>
+    </section>
+
+    <!-- ===== PROMO VIDEO ===== -->
+    <section class="section" style="background:var(--bg-secondary);max-width:100%;padding:100px 20px" aria-labelledby="video-heading">
+      <div class="section-header">
+        <span class="hero-badge" style="margin-bottom:15px">Multimedia</span>
+        <h2 id="video-heading">Sumérgete en la Acción</h2>
+        <p>Vive la experiencia Halo como nunca antes</p>
+      </div>
+      <div class="video-container">
+        <video controls preload="metadata" poster="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1200" aria-label="Video promocional de Halo">
+          <source src="https://cdn.coverr.co/videos/coverr-space-nebula-6871/1080p.mp4" type="video/mp4">
+          <track kind="subtitles" src="" srclang="es" label="Español">
+          Tu navegador no soporta el elemento de video.
+        </video>
+      </div>
+    </section>
+
+    <!-- ===== CATEGORIES ===== -->
+    <section class="section" aria-labelledby="cats-heading">
+      <div class="section-header">
+        <h2 id="cats-heading">Categorías</h2>
+        <p>Encuentra todo lo que necesitas para la batalla</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px" role="list">
+        <a href="tienda.html?categoria=armaduras" class="value-card" role="listitem" style="text-decoration:none;display:block">
+          <div class="value-card-icon">🛡️</div>
+          <h3>Armaduras</h3>
+          <p>Réplicas oficiales de las armaduras Mjolnir</p>
+        </a>
+        <a href="tienda.html?categoria=armas" class="value-card" role="listitem" style="text-decoration:none;display:block">
+          <div class="value-card-icon">🔫</div>
+          <h3>Armas</h3>
+          <p>Réplicas de los arsenales UNSC y Covenant</p>
+        </a>
+        <a href="tienda.html?categoria=figuras" class="value-card" role="listitem" style="text-decoration:none;display:block">
+          <div class="value-card-icon">🧸</div>
+          <h3>Figuras</h3>
+          <p>Coleccionables detallados de tus personajes favoritos</p>
+        </a>
+        <a href="tienda.html?categoria=ropa" class="value-card" role="listitem" style="text-decoration:none;display:block">
+          <div class="value-card-icon">👕</div>
+          <h3>Ropa</h3>
+          <p>Viste el orgullo de la UNSC</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="main-footer" role="contentinfo">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Halo Store</h4>
+        <p>Tu tienda oficial de merchandise del universo Halo. Equipa al Spartan que llevas dentro.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Enlaces Rápidos</h4>
+        <ul>
+          <li><a href="tienda.html">Tienda</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="ubicacion.html">Ubicación</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Ayuda</h4>
+        <ul>
+          <li><a href="#">Envíos</a></li>
+          <li><a href="#">Devoluciones</a></li>
+          <li><a href="#">Términos y Condiciones</a></li>
+          <li><a href="#">Política de Privacidad</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <p>📍 Base UNSC, Tierra<br>📧 soporte@halostore.com<br>📞 +1 (555) HALO-2024</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Halo Store. Todos los derechos reservados.</p>
+      <p>Hecho por y para la comunidad Spartan</p>
+    </div>
+  </footer>
+
+  <!-- ===== CHATBOT ===== -->
+  <button id="chatbot-toggle" class="chatbot-toggle" aria-label="Abrir asistente virtual Cortana" aria-expanded="false">
+    <span class="pulse" aria-hidden="true"></span>
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+  </button>
+  <div id="chatbot-window" class="chatbot-window" role="dialog" aria-label="Asistente Cortana">
+    <div class="chatbot-header">
+      <h3><span style="color:var(--primary)">Cortana</span> IA</h3>
+      <button id="chatbot-close" class="chatbot-close" aria-label="Cerrar chat">✕</button>
+    </div>
+    <div id="chatbot-messages" class="chatbot-messages" role="log" aria-live="polite"></div>
+    <div class="chatbot-input-area">
+      <input type="text" id="chatbot-input" placeholder="Pregúntame algo sobre Halo..." aria-label="Escribe tu mensaje">
+      <button id="chatbot-send" aria-label="Enviar mensaje">Enviar</button>
+    </div>
+  </div>
+</body>
+</html>

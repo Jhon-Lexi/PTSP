@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tienda Halo - Explora nuestro catálogo de merchandise oficial">
+  <title>Halo Store | Tienda</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%2399d21b'/%3E%3Ctext x='50' y='65' font-size='50' text-anchor='middle' fill='black' font-weight='bold'%3ES%3C/text%3E%3C/svg%3E">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+  <script src="js/supabase-client.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/chatbot.js" defer></script>
+  <script src="js/accessibility.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/tienda.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <header class="main-header" role="banner">
+    <nav class="nav-container" role="navigation" aria-label="Navegación principal">
+      <a href="index.html" class="logo" aria-label="Halo Store - Inicio">
+        <span class="logo-icon" aria-hidden="true"></span>
+        <span>HALO STORE</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links" role="menubar">
+        <li role="none"><a href="index.html" role="menuitem">Inicio</a></li>
+        <li role="none"><a href="tienda.html" role="menuitem" class="active" aria-current="page">Tienda</a></li>
+        <li role="none"><a href="nosotros.html" role="menuitem">Nosotros</a></li>
+        <li role="none"><a href="contacto.html" role="menuitem">Contacto</a></li>
+        <li role="none"><a href="ubicacion.html" role="menuitem">Ubicación</a></li>
+        <li role="none">
+          <a href="carrito.html" role="menuitem" class="cart-icon" aria-label="Carrito">🛒 <span class="cart-count" id="cart-count" aria-live="polite"></span></a>
+        </li>
+        <li role="none">
+          <button id="darkmode-toggle" class="darkmode-btn" aria-label="Activar modo claro" title="Modo oscuro/claro">🌙</button>
+        </li>
+        <li role="none"><a href="contacto.html#contrate" role="menuitem" class="btn btn-sm btn-covenant">Contrátanos</a></li>
+        <li role="none"><a href="auth/login.html" role="menuitem" id="auth-link">Ingresar</a></li>
+        <li role="none"><a href="auth/register.html" role="menuitem" class="btn btn-sm btn-primary">Registro</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" style="padding-top:calc(var(--header-height) + 30px)">
+    <section class="section" aria-labelledby="shop-heading">
+      <div class="section-header">
+        <h1 id="shop-heading">Tienda Halo</h1>
+        <p>Explora nuestro arsenal. Encuentra tu equipo perfecto.</p>
+      </div>
+
+      <!-- Filters -->
+      <div class="filters-bar" role="search" aria-label="Filtros de productos">
+        <div class="search-input form-group">
+          <input type="search" id="search-input" class="form-input" placeholder="Buscar productos..." aria-label="Buscar productos">
+        </div>
+        <div class="form-group">
+          <select id="category-filter" class="form-select" aria-label="Filtrar por categoría">
+            <option value="">Todas las categorías</option>
+            <option value="armaduras">Armaduras</option>
+            <option value="armas">Armas</option>
+            <option value="figuras">Figuras</option>
+            <option value="ropa">Ropa</option>
+            <option value="accesorios">Accesorios</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <select id="sort-filter" class="form-select" aria-label="Ordenar por">
+            <option value="default">Ordenar por</option>
+            <option value="price-asc">Precio: menor a mayor</option>
+            <option value="price-desc">Precio: mayor a menor</option>
+            <option value="name-asc">Nombre: A-Z</option>
+            <option value="name-desc">Nombre: Z-A</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="products-grid" role="list" aria-label="Lista de productos">
+        <div class="spinner" aria-label="Cargando productos..."></div>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="empty-state" style="display:none">
+        <div class="empty-state-icon">🔍</div>
+        <h2>Sin resultados</h2>
+        <p>No encontramos productos con esos filtros. Intenta con otra búsqueda.</p>
+        <button class="btn btn-primary" onclick="location.reload()">Limpiar filtros</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="main-footer" role="contentinfo">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Halo Store</h4>
+        <p>Tu tienda oficial de merchandise del universo Halo.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Enlaces</h4>
+        <ul>
+          <li><a href="tienda.html">Tienda</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <p>📍 Base UNSC, Tierra<br>📧 soporte@halostore.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Halo Store. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <button id="chatbot-toggle" class="chatbot-toggle" aria-label="Abrir asistente Cortana" aria-expanded="false">
+    <span class="pulse" aria-hidden="true"></span>
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+  </button>
+  <div id="chatbot-window" class="chatbot-window" role="dialog" aria-label="Asistente Cortana">
+    <div class="chatbot-header">
+      <h3><span style="color:var(--primary)">Cortana</span> IA</h3>
+      <button id="chatbot-close" class="chatbot-close" aria-label="Cerrar chat">✕</button>
+    </div>
+    <div id="chatbot-messages" class="chatbot-messages" role="log" aria-live="polite"></div>
+    <div class="chatbot-input-area">
+      <input type="text" id="chatbot-input" placeholder="Pregúntame algo sobre Halo..." aria-label="Escribe tu mensaje">
+      <button id="chatbot-send" aria-label="Enviar mensaje">Enviar</button>
+    </div>
+  </div>
+</body>
+</html>

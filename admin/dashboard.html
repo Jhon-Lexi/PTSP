@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Panel de Administración - Halo Store">
+  <title>Halo Store | Admin Dashboard</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%2399d21b'/%3E%3Ctext x='50' y='65' font-size='50' text-anchor='middle' fill='black' font-weight='bold'%3ES%3C/text%3E%3C/svg%3E">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
+  <script src="../js/supabase-client.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/accessibility.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <aside class="admin-sidebar" role="navigation" aria-label="Panel de administración">
+    <div class="admin-logo">
+      <span class="logo-icon" aria-hidden="true"></span>
+      <span>HALO ADMIN</span>
+    </div>
+    <nav>
+      <a href="#" class="admin-nav-item active" data-tab="dashboard" aria-current="page">
+        📊 Dashboard
+      </a>
+      <a href="#" class="admin-nav-item" data-tab="products">
+        🛒 Productos
+      </a>
+      <a href="#" class="admin-nav-item" data-tab="orders">
+        📦 Pedidos
+      </a>
+      <a href="#" class="admin-nav-item" data-tab="users">
+        👥 Usuarios
+      </a>
+      <a href="#" class="admin-nav-item" data-tab="settings">
+        ⚙️ Configuración
+      </a>
+      <a href="../index.html" class="admin-nav-item">
+        🏠 Volver a Tienda
+      </a>
+      <button id="darkmode-toggle" class="admin-nav-item" style="border:none;cursor:pointer;width:100%;text-align:left;font-size:0.85rem;background:none" aria-label="Activar modo claro">
+        🌙
+      </button>
+    </nav>
+    <div style="margin-top:auto;padding:20px;border-top:1px solid var(--border-color)">
+      <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:10px" id="admin-user-info">Cargando...</p>
+      <button id="admin-logout" class="btn btn-sm btn-secondary" style="width:100%">Cerrar Sesión</button>
+    </div>
+  </aside>
+
+  <main class="admin-main" id="main-content">
+    <!-- Dashboard Tab -->
+    <section class="admin-tab active" id="tab-dashboard" aria-labelledby="dash-title">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;margin-bottom:30px">
+        <div>
+          <h1 id="dash-title" style="font-size:1.5rem">Panel de Comando</h1>
+          <p style="color:var(--text-secondary)">Bienvenido, Comandante. Todos los sistemas operativos.</p>
+        </div>
+        <span class="hero-badge" style="margin:0">SISTEMA ACTIVO</span>
+      </div>
+      <div class="admin-stats" id="admin-stats">
+        <div class="stat-card"><div class="stat-value" id="stat-products">0</div><div class="stat-label">Productos</div></div>
+        <div class="stat-card"><div class="stat-value" id="stat-orders">0</div><div class="stat-label">Pedidos</div></div>
+        <div class="stat-card"><div class="stat-value" id="stat-users">0</div><div class="stat-label">Usuarios</div></div>
+        <div class="stat-card"><div class="stat-value" id="stat-revenue">$0</div><div class="stat-label">Ingresos</div></div>
+      </div>
+      <div class="admin-card">
+        <h3 style="margin-bottom:15px">Pedidos Recientes</h3>
+        <div id="recent-orders-table" style="overflow-x:auto">
+          <p style="color:var(--text-muted)">No hay pedidos recientes.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Tab -->
+    <section class="admin-tab" id="tab-products" aria-labelledby="products-title">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;margin-bottom:30px">
+        <h1 id="products-title" style="font-size:1.5rem">Gestión de Productos</h1>
+        <button class="btn btn-primary" id="add-product-btn">+ Nuevo Producto</button>
+      </div>
+      <div class="admin-card">
+        <div style="overflow-x:auto">
+          <table class="admin-table" aria-label="Tabla de productos">
+            <thead>
+              <tr>
+                <th>Imagen</th>
+                <th>Nombre</th>
+                <th>Categoría</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="products-table-body">
+              <tr><td colspan="6" style="text-align:center;color:var(--text-muted)">Cargando productos...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Orders Tab -->
+    <section class="admin-tab" id="tab-orders" aria-labelledby="orders-title">
+      <h1 id="orders-title" style="font-size:1.5rem;margin-bottom:30px">Gestión de Pedidos</h1>
+      <div class="admin-card">
+        <div style="overflow-x:auto">
+          <table class="admin-table" aria-label="Tabla de pedidos">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Cliente</th>
+                <th>Productos</th>
+                <th>Total</th>
+                <th>Estado</th>
+                <th>Fecha</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="orders-table-body">
+              <tr><td colspan="7" style="text-align:center;color:var(--text-muted)">No hay pedidos registrados.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Users Tab -->
+    <section class="admin-tab" id="tab-users" aria-labelledby="users-title">
+      <h1 id="users-title" style="font-size:1.5rem;margin-bottom:30px">Usuarios Registrados</h1>
+      <div class="admin-card">
+        <div style="overflow-x:auto">
+          <table class="admin-table" aria-label="Tabla de usuarios">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Email</th>
+                <th>Nombre</th>
+                <th>Rol</th>
+                <th>Registro</th>
+              </tr>
+            </thead>
+            <tbody id="users-table-body">
+              <tr><td colspan="5" style="text-align:center;color:var(--text-muted)">Cargando usuarios...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Settings Tab -->
+    <section class="admin-tab" id="tab-settings" aria-labelledby="settings-title">
+      <h1 id="settings-title" style="font-size:1.5rem;margin-bottom:30px">Configuración</h1>
+      <div class="admin-card">
+        <h3 style="margin-bottom:15px">Información del Sistema</h3>
+        <div style="display:grid;gap:10px">
+          <p><strong style="color:var(--text-primary)">Versión:</strong> <span style="color:var(--text-secondary)">1.0.0</span></p>
+          <p><strong style="color:var(--text-primary)">Base de datos:</strong> <span style="color:var(--text-secondary)">Supabase</span></p>
+          <p><strong style="color:var(--text-primary)">Autenticación:</strong> <span style="color:var(--text-secondary)">Supabase Auth + MFA</span></p>
+          <p><strong style="color:var(--text-primary)">Entorno:</strong> <span style="color:var(--text-secondary)">Vercel</span></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Product Modal -->
+  <div class="modal-overlay" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-product-title">
+    <div class="modal" style="max-width:600px">
+      <button class="modal-close" id="modal-product-close" aria-label="Cerrar">✕</button>
+      <h2 id="modal-product-title" style="margin-bottom:20px">Nuevo Producto</h2>
+      <form id="product-form">
+        <input type="hidden" id="prod-id">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px">
+          <div class="form-group">
+            <label for="prod-name" class="form-label">Nombre</label>
+            <input type="text" id="prod-name" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label for="prod-category" class="form-label">Categoría</label>
+            <select id="prod-category" class="form-select" required>
+              <option value="armaduras">Armaduras</option>
+              <option value="armas">Armas</option>
+              <option value="figuras">Figuras</option>
+              <option value="ropa">Ropa</option>
+              <option value="accesorios">Accesorios</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="prod-description" class="form-label">Descripción</label>
+          <textarea id="prod-description" class="form-textarea" required></textarea>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px">
+          <div class="form-group">
+            <label for="prod-price" class="form-label">Precio ($)</label>
+            <input type="number" id="prod-price" class="form-input" step="0.01" min="0" required>
+          </div>
+          <div class="form-group">
+            <label for="prod-stock" class="form-label">Stock</label>
+            <input type="number" id="prod-stock" class="form-input" min="0" required>
+          </div>
+          <div class="form-group">
+            <label for="prod-image" class="form-label">URL Imagen</label>
+            <input type="url" id="prod-image" class="form-input" placeholder="https://..." required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Guardar Producto</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

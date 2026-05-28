@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Registro - Halo Store">
+  <title>Halo Store | Registro</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%2399d21b'/%3E%3Ctext x='50' y='65' font-size='50' text-anchor='middle' fill='black' font-weight='bold'%3ES%3C/text%3E%3C/svg%3E">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+  <script src="../js/supabase-client.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/cart.js" defer></script>
+  <script src="../js/chatbot.js" defer></script>
+  <script src="../js/accessibility.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/auth-forms.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <header class="main-header">
+    <nav class="nav-container">
+      <a href="../index.html" class="logo"><span class="logo-icon" aria-hidden="true"></span>HALO STORE</a>
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links" role="menubar">
+        <li role="none"><a href="../index.html">Inicio</a></li>
+        <li role="none"><a href="../tienda.html">Tienda</a></li>
+        <li role="none"><a href="../contacto.html">Contacto</a></li>
+        <li role="none"><a href="../carrito.html" class="cart-icon">🛒 <span class="cart-count" id="cart-count" aria-live="polite"></span></a></li>
+        <li role="none">
+          <button id="darkmode-toggle" class="darkmode-btn" aria-label="Activar modo claro" title="Modo oscuro/claro">🌙</button>
+        </li>
+        <li role="none"><a href="../contacto.html#contrate" class="btn btn-sm btn-covenant">Contrátanos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding-top:var(--header-height)">
+    <div style="width:100%;max-width:420px;padding:20px">
+      <div style="text-align:center;margin-bottom:30px">
+        <div class="hero-badge">Reclutamiento</div>
+        <h1 style="font-size:1.8rem">Crear Cuenta</h1>
+        <p style="color:var(--text-secondary)">Únete a las filas de la UNSC</p>
+      </div>
+
+      <form id="register-form" novalidate style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:30px">
+        <div class="form-group">
+          <label for="reg-name" class="form-label">Nombre</label>
+          <input type="text" id="reg-name" class="form-input" placeholder="Tu nombre Spartan" required>
+        </div>
+        <div class="form-group">
+          <label for="reg-email" class="form-label">Correo electrónico</label>
+          <input type="email" id="reg-email" class="form-input" placeholder="spartan@unsc.org" required>
+        </div>
+        <div class="form-group">
+          <label for="reg-password" class="form-label">Contraseña</label>
+          <input type="password" id="reg-password" class="form-input" placeholder="Mínimo 6 caracteres" minlength="6" required>
+        </div>
+        <div class="form-group">
+          <label for="reg-confirm" class="form-label">Confirmar contraseña</label>
+          <input type="password" id="reg-confirm" class="form-input" placeholder="Repite la contraseña" required>
+        </div>
+        <div class="g-recaptcha" data-sitekey="YOUR_RECAPTCHA_SITE_KEY" data-theme="dark" style="margin-bottom:15px"></div>
+        <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center">Crear Cuenta</button>
+        <p style="text-align:center;margin-top:15px;color:var(--text-secondary);font-size:0.85rem">
+          ¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a>
+        </p>
+      </form>
+    </div>
+  </main>
+</body>
+</html>
